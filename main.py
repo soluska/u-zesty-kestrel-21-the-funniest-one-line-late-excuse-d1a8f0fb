@@ -1,7 +1,16 @@
-import os
+from pathlib import Path
 
-LINE = "Sorry I'm late — my alarm clock hit snooze on me this morning, and I had to respect the audacity."
+EXCUSE = (
+    "Sorry I'm late — my neighbor's toddler hid my shoe in the rice cooker, "
+    "and I only found it once it started smelling like lunch."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+
+def main() -> None:
+    output = Path("/output/entry.txt")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(EXCUSE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
